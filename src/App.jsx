@@ -5,7 +5,7 @@ import Footer from './component/Footer/Footer'
 import { useEffect, useState } from 'react';
 import Cities from './component/Province/ProvinceData'
 import swal from "sweetalert";
-import './app.css'
+import './App.css'
 function App() {
 
   const [searchValue, setSearchValue] = useState('')
