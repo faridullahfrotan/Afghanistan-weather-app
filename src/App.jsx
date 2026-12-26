@@ -16,6 +16,7 @@ function App() {
   const [status, setStatus] = useState(navigator.onLine)
   const [wrangInput, setWrongInput] = useState(false)
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isVideoLoaded, setIsVideoLoaded] = useState('false')
 
   useEffect(() => {
     const handleLoad = () => {
