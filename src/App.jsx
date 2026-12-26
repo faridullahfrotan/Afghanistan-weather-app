@@ -84,7 +84,13 @@ function App() {
         {isCardOpen && <Province {...selectedCity} onClose={removeProvinceCard} />}
       </div>
       <Footer />
-      <video className='fixed inset-0 brightness-75 z-[-10] w-full h-screen object-cover' id="background-video" src="/public/video/view.mp4" autoPlay loop muted ></video>
+      {/* <video preload='none' className='fixed inset-0 brightness-75 z-[-10] w-full h-screen object-cover' id="background-video" src="/public/video/view.mp4" autoPlay loop muted ></video> */}
+      <video className='fixed inset-0 brightness-75 z-[-10] w-full h-screen object-cover' id="background-video" autoPlay muted loop playsInline preload="none">
+        <source
+          src="/public/video/view.webm"
+          type="video/webm"
+        />
+      </video>
     </div>
   )
 }
