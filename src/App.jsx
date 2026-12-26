@@ -83,6 +83,7 @@ function App() {
     <>
       {!isLoaded ? (<Loading />) : (
         <div className="h-screen">
+          {console.log('video loaded',isVideoLoaded) }
           <div className="flex flex-col justify-center items-center h-[105vh] gap-y-5 mx-3">
             <form action="#" className="flex justify-center backdrop-blur-md bg-black/3 rounded-2xl overflow-hidden w-[100%] md:w-[45%] h-15">
               <input type="text" className='h-inherit w-[90%] px-4 text-2xl text-white focus:outline-gray-400 border-1 border-gray-400 rounded-r-2xl' placeholder='نام ولایت خود را تایپ کنید...'
@@ -106,7 +107,12 @@ function App() {
           </div>
           <Footer />
           {/* <video preload='none' className='fixed inset-0 brightness-75 z-[-10] w-full h-screen object-cover' id="background-video" src="/public/video/view.mp4" autoPlay loop muted ></video> */}
-          <video className='fixed inset-0 brightness-75 z-[-10] w-full h-screen object-cover' id="background-video" onCanPlay={() => setIsVideoLoaded(true)} autoPlay muted loop playsInline preload="auto">
+          <video className='fixed inset-0 brightness-75 z-[-10] w-full h-screen object-cover' id="background-video" autoPlay muted loop playsInline preload="auto"
+          onCanPlay={() =>{
+             setIsVideoLoaded(true)
+             console.log('video is ready')
+          }}
+          >
             <source
               src="/public/video/view.webm"
               type="video/webm"
