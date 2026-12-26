@@ -18,9 +18,11 @@ function App() {
   const [wrangInput, setWrongInput] = useState(false)
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // useEffect(() => {
-
-  // }, []);
+  useEffect(() => {
+    setTimeout(() => {
+      setIsLoaded(true)
+    }, 8000);
+  }, []);
 
   useEffect(() => {
     const handleOnline = () => {
@@ -69,7 +71,7 @@ function App() {
 
   return (
     <>
-      {isLoaded ? (<Loading />) : (
+      {!isLoaded ? (<Loading />) : (
         <>
           <StarBackground />
           <div className="relative min-h-screen">
