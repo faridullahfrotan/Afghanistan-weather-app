@@ -7,3 +7,105 @@
 body{
     font-family: "IRANSans";
 }
+
+
+/* Deep space background */
+.space-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(20, 65, 120, 0.22),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 75%,
+      rgba(65, 35, 120, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(15, 35, 65, 0.15),
+      transparent 70%
+    ),
+    #03050b;
+}
+
+/* Shooting stars */
+.shooting-stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 130px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    rgba(190, 220, 255, 0.9),
+    #fff
+  );
+
+  opacity: 0;
+  transform: rotate(-35deg);
+  filter: drop-shadow(0 0 5px #8bbcff);
+
+  animation: shooting 7s linear infinite;
+}
+
+.star-one {
+  top: 15%;
+  left: 65%;
+  animation-delay: 1s;
+}
+
+.star-two {
+  top: 40%;
+  left: 25%;
+  animation-delay: 4s;
+}
+
+.star-three {
+  top: 70%;
+  left: 80%;
+  animation-delay: 6s;
+}
+
+@keyframes shooting {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+
+  3% {
+    opacity: 1;
+  }
+
+  12% {
+    opacity: 0;
+    transform: translate(-250px, 170px) rotate(-35deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-250px, 170px) rotate(-35deg);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .shooting-star {
+    animation: none;
+    display: none;
+  }
+}

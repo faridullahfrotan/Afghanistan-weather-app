@@ -51,7 +51,6 @@ function Province({name,city,latitude,longitude,onClose }) {
 
         fetchWeatherData();
 
-        console.log(weatherData?.current?.weather_code)
         return () => {
             controller.abort()
         }
@@ -59,7 +58,7 @@ function Province({name,city,latitude,longitude,onClose }) {
     }, [latitude, longitude]);
 
     return (
-        <div className="w-[100%] md:w-[45%] h-max backdrop-blur-sm bg-green/10 p-6 pb-13 border-1 border-gray-600 rounded-sm text-white text-md md:text-2xl gap-y-10">
+        <div className="w-[100%] md:w-[45%] h-max backdrop-blur-[3px] bg-white/5 p-6 pb-13 border-1 border-gray-600 rounded-sm text-white text-md md:text-2xl gap-y-10 z-20">
 
             <button className="fixed top-2 left-2 rounded-md bg-red-600 text-3xl cursor-pointer"
                 onClick={onClose}
@@ -73,7 +72,7 @@ function Province({name,city,latitude,longitude,onClose }) {
                     <i className=""><CiTempHigh /></i>
                     <span>دمای فعلی :</span>
                 </div>
-                <div className="flex items-center justify-center ltr">{isLoading || !weatherData? <Loader /> : <><RiCelsiusFill />{weatherData?.current?.temperature_2m}</>}</div>
+                <div dir="ltr" className="flex items-center justify-center ltr">{isLoading || !weatherData? <Loader /> : <>{weatherData?.current?.temperature_2m}<RiCelsiusFill /></>}</div>
             </div>
             <div className="flex items-center justify-between border-b-2 border-white py-1 mt-10 md:mt-4">
                 <div className="flex items-center justify-center">

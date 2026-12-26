@@ -7,6 +7,7 @@ import Cities from './component/Province/ProvinceData'
 import swal from "sweetalert";
 import './App.css'
 import Loading from './component/Loader/Loading';
+import StarBackground from './component/background/StarBackground';
 
 function App() {
 
@@ -16,23 +17,10 @@ function App() {
   const [status, setStatus] = useState(navigator.onLine)
   const [wrangInput, setWrongInput] = useState(false)
   const [isLoaded, setIsLoaded] = useState(false);
-  const [isVideoLoaded, setIsVideoLoaded] = useState('false')
 
-  useEffect(() => {
-    const handleLoad = () => {
-      setIsLoaded(true);
-    };
+  // useEffect(() => {
 
-    if (document.readyState === "complete") {
-      handleLoad();
-    } else {
-      window.addEventListener("load", handleLoad);
-
-      return () => {
-        window.removeEventListener("load", handleLoad);
-      };
-    }
-  }, []);
+  // }, []);
 
   useEffect(() => {
     const handleOnline = () => {
@@ -81,44 +69,36 @@ function App() {
 
   return (
     <>
-      {!isLoaded ? (<Loading />) : (
-        <div className="h-screen">
-          {console.log('video loaded',isVideoLoaded) }
-          <div className="flex flex-col justify-center items-center h-[105vh] gap-y-5 mx-3">
-            <form action="#" className="flex justify-center backdrop-blur-md bg-black/3 rounded-2xl overflow-hidden w-[100%] md:w-[45%] h-15">
-              <input type="text" className='h-inherit w-[90%] px-4 text-2xl text-white focus:outline-gray-400 border-1 border-gray-400 rounded-r-2xl' placeholder='نام ولایت خود را تایپ کنید...'
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value.toLowerCase())}
-                onKeyUp={(e) => {
-                  if (e.key == 'enter') {
-                    searchHandler()
-                  }
-                  if (searchValue == '') {
-                    setWrongInput(false)
-                  }
-                }}
-              />
-              <button type='submit' className='w-[20%] bg-green-500 hover:bg-green-700 transition text-white text-3xl cursor-pointer flex items-center justify-center'
-                onClick={(e) => searchHandler(e)}
-              ><FaSearch /></button>
-            </form>
-            <p>{wrangInput && <span className='text-green-400 text-xl'>لطفا ورودی را چک کرده دوباره کوشش نمایید</span>}</p>
-            {isCardOpen && <Province {...selectedCity} onClose={removeProvinceCard} />}
+      {isLoaded ? (<Loading />) : (
+        <>
+          <StarBackground />
+          <div className="relative min-h-screen">
+            <div className="flex flex-col justify-center items-center h-[105vh] gap-y-5 mx-3">
+              <form action="#" className="flex justify-center backdrop-blur-[3px] bg-white/5 rounded-2xl overflow-hidden w-[100%] md:w-[45%] h-15">
+                <input maxLength={'20'} type="text" className='h-inherit w-[90%] px-4 text-2xl text-white focus:outline-gray-400 border-1 border-gray-400 rounded-r-2xl' placeholder='نام ولایت خود را تایپ کنید...'
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value.toLowerCase())}
+                  onKeyUp={(e) => {
+                    if (e.key == 'enter') {
+                      searchHandler()
+                    }
+                    if (searchValue == '') {
+                      setWrongInput(false)
+                    }
+                  }}
+                />
+                <button type='submit' className='w-[20%] bg-green-500 hover:bg-green-700 transition text-white text-3xl cursor-pointer flex items-center justify-center'
+                  onClick={(e) => searchHandler(e)}
+                ><FaSearch /></button>
+              </form>
+              <p>{wrangInput && <span className='text-red-600 text-xl z-100'>لطفا ورودی را چک کرده دوباره کوشش نمایید</span>}</p>
+              {isCardOpen && <Province {...selectedCity} onClose={removeProvinceCard} />}
+            </div>
+            <Footer />
+            {/* <video preload='none' className='fixed inset-0 brightness-75 z-[-10] w-full h-screen object-cover' id="background-video" src="/public/video/view.mp4" autoPlay loop muted ></video> */}
+
           </div>
-          <Footer />
-          {/* <video preload='none' className='fixed inset-0 brightness-75 z-[-10] w-full h-screen object-cover' id="background-video" src="/public/video/view.mp4" autoPlay loop muted ></video> */}
-          <video className='fixed inset-0 brightness-75 z-[-10] w-full h-screen object-cover' id="background-video" autoPlay muted loop playsInline preload="auto"
-          onCanPlay={() =>{
-             setIsVideoLoaded(true)
-             console.log('video is ready')
-          }}
-          >
-            <source
-              src="/public/video/view.webm"
-              type="video/webm"
-            />
-          </video>
-        </div>
+        </>
       )
       }
     </>
