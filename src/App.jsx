@@ -75,7 +75,7 @@ function App() {
         <>
           <StarBackground />
           <div className="relative ">
-            <div className="xl:min-h-screen flex flex-col justify-center items-center gap-y-5 mx-3">
+            <div className="h-auto xl:min-h-screen flex flex-col justify-center items-center gap-y-5 mx-3">
               <form action="#" className="flex justify-center backdrop-blur-[3px] bg-white/5 rounded-2xl overflow-hidden w-[100%] md:w-[45%] h-15">
                 <input maxLength={'20'} type="text" className='h-inherit w-[90%] px-4 text-2xl text-white focus:outline-gray-400 border-1 border-gray-400 rounded-r-2xl placeholder:text-[18px] md:placeholder:text-xl' placeholder='نام ولایت خود را تایپ کنید...'
                   value={searchValue}
