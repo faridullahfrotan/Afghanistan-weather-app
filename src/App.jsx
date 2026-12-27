@@ -74,10 +74,10 @@ function App() {
       {!isLoaded ? (<Loading />) : (
         <>
           <StarBackground />
-          <div className="relative h-screen">
-            <div className="flex flex-col justify-center items-center h-[92vh] md:h-[105vh] gap-y-5 mx-3">
+          <div className="relative ">
+            <div className="flex flex-col justify-center items-center gap-y-5 mx-3 min-h-screen min-h-[100dvh]">
               <form action="#" className="flex justify-center backdrop-blur-[3px] bg-white/5 rounded-2xl overflow-hidden w-[100%] md:w-[45%] h-15">
-                <input maxLength={'20'} type="text" className='h-inherit w-[90%] px-4 text-2xl text-white focus:outline-gray-400 border-1 border-gray-400 rounded-r-2xl' placeholder='نام ولایت خود را تایپ کنید...'
+                <input maxLength={'20'} type="text" className='h-inherit w-[90%] px-4 text-2xl text-white focus:outline-gray-400 border-1 border-gray-400 rounded-r-2xl placeholder:text-[18px] md:placeholder:text-xl' placeholder='نام ولایت خود را تایپ کنید...'
                   value={searchValue}
                   onChange={(e) => setSearchValue(e.target.value.toLowerCase())}
                   onKeyUp={(e) => {
@@ -93,7 +93,7 @@ function App() {
                   onClick={(e) => searchHandler(e)}
                 ><FaSearch /></button>
               </form>
-              <p>{wrangInput && <span className='text-red-600 text-xl z-100'>لطفا ورودی را چک کرده دوباره کوشش نمایید</span>}</p>
+              <p>{wrangInput && <span className='text-red-600 text-md  md:text-xl z-100'>لطفا ورودی را چک کرده دوباره کوشش نمایید</span>}</p>
               {isCardOpen && <Province {...selectedCity} onClose={removeProvinceCard} />}
             </div>
             <Footer />

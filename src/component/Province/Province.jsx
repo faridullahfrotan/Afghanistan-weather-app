@@ -67,42 +67,42 @@ function Province({name,city,latitude,longitude,onClose }) {
             <h1 className="text-center text-3xl my-2 font-bold">{name}</h1>
             <h3 className="text-center text-xl  font-bold">{city}</h3>
 
-            <div className="flex items-center justify-between border-b-2 border-white py-1 md:mt-10 md:mt-4">
+            <div className="flex items-center justify-between border-b-2 border-white py-1 mt-4">
                 <div className="flex items-center justify-center">
                     <i className=""><CiTempHigh /></i>
                     <span>دمای فعلی :</span>
                 </div>
                 <div dir="ltr" className="flex items-center justify-center ltr">{isLoading || !weatherData? <Loader /> : <>{weatherData?.current?.temperature_2m}<RiCelsiusFill /></>}</div>
             </div>
-            <div className="flex items-center justify-between border-b-2 border-white py-1 mt-10 md:mt-4">
+            <div className="flex items-center justify-between border-b-2 border-white py-1 mt-4">
                 <div className="flex items-center justify-center">
                     <i className=""><CiCloudOn /></i>
                     <span> وضیعت آسمان:</span>
                 </div>
                 <div className="flex items-center justify-center ">{isLoading || !weatherData?(<Loader/>):(`${weatherData?.current?.weather_code === 0 ? "آسمان صاف" : weatherData?.current?.weather_code === 1 ? "عمدتاً صاف" : weatherData?.current?.weather_code === 2 ? "نیمه‌ابری" : weatherData?.current?.weather_code === 3 ? "ابری" : weatherData?.current?.weather_code === 45 ? "غبار" : weatherData?.current?.weather_code === 48 ? "مه یخ‌زننده" : weatherData?.current?.weather_code === 51 ? "نم‌نم باران خفیف" : weatherData?.current?.weather_code === 53 ? "نم‌نم باران متوسط" : weatherData?.current?.weather_code === 55 ? "نم‌نم باران شدید" : weatherData?.current?.weather_code === 56 ? "نم‌نم باران یخ‌زننده خفیف" : weatherData?.current?.weather_code === 57 ? "نم‌نم باران یخ‌زننده شدید" : weatherData?.current?.weather_code === 61 ? "باران خفیف" : weatherData?.current?.weather_code === 63 ? "باران متوسط" : weatherData?.current?.weather_code === 65 ? "باران شدید" : weatherData?.current?.weather_code === 66 ? "باران یخ‌زننده خفیف" : weatherData?.current?.weather_code === 67 ? "باران یخ‌زننده شدید" : weatherData?.current?.weather_code === 71 ? "برف خفیف" : weatherData?.current?.weather_code === 73 ? "برف متوسط" : weatherData?.current?.weather_code === 75 ? "برف شدید" : weatherData?.current?.weather_code === 77 ? "دانه‌های برف" : weatherData?.current?.weather_code === 80 ? "رگبار باران خفیف" : weatherData?.current?.weather_code === 81 ? "رگبار باران متوسط" : weatherData?.current?.weather_code === 82 ? "رگبار باران شدید" : weatherData?.current?.weather_code === 85 ? "رگبار برف خفیف" : weatherData?.current?.weather_code === 86 ? "رگبار برف شدید" : weatherData?.current?.weather_code === 95 ? "طوفان تندری" : weatherData?.current?.weather_code === 96 ? "طوفان تندری همراه با ژاله خفیف" : weatherData?.current?.weather_code === 99 ? "طوفان تندری همراه با ژاله شدید" : "وضعیت نامشخص"}`)}</div>
             </div>
-            <div className="flex items-center justify-between border-b-2 border-white py-1 mt-10 md:mt-4">
+            <div className="flex items-center justify-between border-b-2 border-white py-1 mt-4 ">
                 <div className="flex items-center justify-center">
                     <i className=""><FaDroplet /> </i>
                     <span> رطوبت:</span>
                 </div>
                 <div className="flex items-center justify-center ">{isLoading || !weatherData?(<Loader/>):(`${weatherData?.current?.relative_humidity_2m}%`)}</div>
             </div>
-            <div className="flex items-center justify-between border-b-2 border-white py-1 mt-10 md:mt-4">
+            <div className="flex items-center justify-between border-b-2 border-white py-1 mt-4">
                 <div className="flex items-center justify-center">
                     <i className=""><GiBlaster /></i>
                     <span>سرعت باد :</span>
                 </div>
                 <div className="flex items-center justify-center ">{isLoading || !weatherData?(<Loader/>):(`${weatherData?.current?.wind_speed_10m} کیلو متر/ساعت`)}</div>
             </div>
-            <div className="flex items-center justify-between border-b-2 border-white py-1 mt-10 md:mt-4">
+            <div className="flex items-center justify-between border-b-2 border-white py-1 mt-4">
                 <div className="flex items-center justify-center">
                     <i className=""><IoMdRainy /></i>
                     <span>احتمال بارنده گی امروز :</span>
                 </div>
                 <div className="flex items-center justify-center ">{isLoading || !weatherData?(<Loader/>):(`${weatherData?.daily?.precipitation_probability_max?.[0] ?? "--"}%`)}</div>
             </div>
-            <div className="flex items-center justify-between border-b-2 border-white py-1 mt-10 md:mt-4">
+            <div className="flex items-center justify-between border-b-2 border-white py-1 mt-4">
                 <div className="flex items-center justify-center">
                     <i className=""><IoMdRainy /></i>
                     <span>احتمال بارنده گی فردا :</span>
