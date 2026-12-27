@@ -2,7 +2,7 @@
 import Province from './component/Province/Province'
 import { FaSearch } from "react-icons/fa";
 import Footer from './component/Footer/Footer'
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Cities from './component/Province/ProvinceData'
 import swal from "sweetalert";
 import './App.css'
@@ -17,6 +17,7 @@ function App() {
   const [status, setStatus] = useState(navigator.onLine)
   const [wrangInput, setWrongInput] = useState(false)
   const [isLoaded, setIsLoaded] = useState(false);
+  const searchRef = useRef(null)
 
   useEffect(() => {
     setTimeout(() => {
@@ -61,7 +62,10 @@ function App() {
     } else {
       setWrongInput(true)
       setIsCardOpen(false)
+      setSearchValue('')
+      searchRef.current.focus()
     }
+
   }
 
   function removeProvinceCard() {
@@ -74,10 +78,11 @@ function App() {
       {!isLoaded ? (<Loading />) : (
         <>
           <StarBackground />
-          <div className="relative ">
+          <div className="relative">
             <div className="min-h-screen flex flex-col justify-center items-center gap-y-5 mx-3">
-              <form action="#" className="flex justify-center backdrop-blur-[3px] bg-white/5 rounded-2xl overflow-hidden w-[100%] md:w-[45%] h-15">
-                <input maxLength={'20'} type="text" className='h-inherit w-[90%] px-4 text-2xl text-white focus:outline-gray-400 border-1 border-gray-400 rounded-r-2xl placeholder:text-[18px] md:placeholder:text-xl' placeholder='نام ولایت خود را تایپ کنید...'
+              <form action="#" className="flex justify-center backdrop-blur-[7px] bg-black/20 rounded-2xl overflow-hidden w-[100%] md:w-[45%] h-15">
+                <input maxLength={'20'} type="text" className='h-inherit w-[90%] px-4 text-2xl text-white focus:outline-gray-400 border-1 border-gray-400 rounded-r-2xl placeholder:text-[18px] md:placeholder:text-2xl' placeholder='نام ولایت خود را تایپ کنید...(کابل)'
+                  ref={searchRef}
                   value={searchValue}
                   onChange={(e) => setSearchValue(e.target.value.toLowerCase())}
                   onKeyUp={(e) => {
@@ -93,7 +98,7 @@ function App() {
                   onClick={(e) => searchHandler(e)}
                 ><FaSearch /></button>
               </form>
-              <p>{wrangInput && <span className='text-red-600 text-md  md:text-xl z-100'>لطفا ورودی را چک کرده دوباره کوشش نمایید</span>}</p>
+              <p>{wrangInput && <span className='text-red-700 bg-white px-3 py-1 rounded-md  text-[14px]  md:text-xl z-100'>ورودی اشتباه! باید یکی از ولایات افغانستان باشد.</span>}</p>
               {isCardOpen && <Province {...selectedCity} onClose={removeProvinceCard} />}
             </div>
             <Footer />

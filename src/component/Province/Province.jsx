@@ -58,7 +58,7 @@ function Province({name,city,latitude,longitude,onClose }) {
     }, [latitude, longitude]);
 
     return (
-        <div className="w-[100%] md:w-[45%] h-max backdrop-blur-[3px] bg-white/5 p-6 md:pb-13 border-1 border-gray-600 rounded-sm text-white text-md md:text-2xl gap-y-4 md:gap-y-10 z-20">
+        <div className="w-[100%] md:w-[45%] h-max backdrop-blur-[7px] bg-black/20 p-6 md:pb-13 border-1 border-gray-600 rounded-sm text-white text-md md:text-2xl gap-y-4 md:gap-y-10 z-20">
 
             <button className="fixed top-2 left-2 rounded-md bg-red-600 text-3xl cursor-pointer"
                 onClick={onClose}

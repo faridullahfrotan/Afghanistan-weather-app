@@ -9,103 +9,222 @@ body{
 }
 
 
-/* Deep space background */
-.space-glow {
+/* =========================================
+   COSMIC BACKGROUND
+========================================= */
+
+.cosmic-background {
   position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  background-image: url("../public/image/cosmic-background.png");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-color: #020817;
+}
+
+.star-layer {
+  position: absolute;
+  inset: -100%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.star-layer-small {
+  opacity: 0.95;
+
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, #ffffff 99%, transparent),
+    radial-gradient(2px 2px at 120px 180px, #c9e4ff 99%, transparent),
+    radial-gradient(2.2px 2.2px at 220px 90px, #ffffff 99%, transparent),
+    radial-gradient(2px 2px at 300px 250px, #a9caff 99%, transparent),
+    radial-gradient(2px 2px at 400px 130px, #ffffff 99%, transparent),
+    radial-gradient(2.2px 2.2px at 500px 310px, #d5caff 99%, transparent),
+    radial-gradient(1.8px 1.8px at 180px 330px, #ffffff 99%, transparent),
+    radial-gradient(2px 2px at 600px 180px, #b9dcff 99%, transparent);
+
+  background-size: 650px 450px;
+
+  animation:
+    stars-drift 65s linear infinite,
+    stars-twinkle 4s ease-in-out infinite alternate;
+}
+
+/* Large stars */
+.star-layer-large {
+  opacity: 1;
+
+  background-image:
+    radial-gradient(3px 3px at 100px 100px, #ffffff 99%, transparent),
+    radial-gradient(3.5px 3.5px at 300px 250px, #b8d9ff 99%, transparent),
+    radial-gradient(3px 3px at 500px 80px, #ffffff 99%, transparent),
+    radial-gradient(4px 4px at 700px 350px, #e2d7ff 99%, transparent),
+    radial-gradient(3px 3px at 850px 180px, #ffffff 99%, transparent);
+
+  background-size: 950px 550px;
+
+  animation:
+    stars-drift-reverse 90s linear infinite,
+    stars-twinkle 3s ease-in-out infinite alternate;
+}
+
+.star-glow {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
 
   background:
     radial-gradient(
-      ellipse at 15% 20%,
-      rgba(20, 65, 120, 0.22),
-      transparent 45%
+      circle at 20% 25%,
+      rgba(130, 190, 255, 0.2),
+      transparent 18%
     ),
     radial-gradient(
-      ellipse at 85% 75%,
-      rgba(65, 35, 120, 0.18),
-      transparent 45%
+      circle at 75% 35%,
+      rgba(180, 130, 255, 0.18),
+      transparent 20%
     ),
     radial-gradient(
-      ellipse at 50% 50%,
-      rgba(15, 35, 65, 0.15),
-      transparent 70%
-    ),
-    #03050b;
+      circle at 45% 80%,
+      rgba(80, 170, 255, 0.12),
+      transparent 22%
+    );
+
+  animation: glow-pulse 6s ease-in-out infinite alternate;
 }
 
-/* Shooting stars */
+
 .shooting-stars {
-  position: fixed;
+  position: absolute;
   inset: 0;
   overflow: hidden;
-  z-index: 2;
   pointer-events: none;
 }
 
-.shooting-star {
+.meteor {
   position: absolute;
-  width: 130px;
-  height: 1px;
+  width: 160px;
+  height: 2px;
+  border-radius: 50%;
 
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0),
-    rgba(190, 220, 255, 0.9),
-    #fff
+    transparent,
+    rgba(180, 220, 255, 0.8),
+    #ffffff
   );
+
+  box-shadow:
+    0 0 8px #8fc5ff,
+    0 0 18px rgba(110, 170, 255, 0.7);
 
   opacity: 0;
   transform: rotate(-35deg);
-  filter: drop-shadow(0 0 5px #8bbcff);
 
-  animation: shooting 7s linear infinite;
+  animation: meteor-move 10s linear infinite;
 }
 
-.star-one {
+.meteor-one {
   top: 15%;
-  left: 65%;
+  left: 80%;
   animation-delay: 1s;
 }
 
-.star-two {
-  top: 40%;
-  left: 25%;
-  animation-delay: 4s;
+.meteor-two {
+  top: 30%;
+  left: 55%;
+  animation-delay: 5s;
 }
 
-.star-three {
-  top: 70%;
-  left: 80%;
-  animation-delay: 6s;
+.meteor-three {
+  top: 5%;
+  left: 35%;
+  animation-delay: 8s;
 }
 
-@keyframes shooting {
-  0% {
+@keyframes stars-drift {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(-260px, 170px);
+  }
+}
+
+@keyframes stars-drift-reverse {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(200px, -150px);
+  }
+}
+
+@keyframes stars-twinkle {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glow-pulse {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes meteor-move {
+  0%, 75% {
     opacity: 0;
     transform: translate(0, 0) rotate(-35deg);
   }
 
-  3% {
+  77% {
     opacity: 1;
   }
 
-  12% {
+  85% {
     opacity: 0;
-    transform: translate(-250px, 170px) rotate(-35deg);
+    transform: translate(-350px, 240px) rotate(-35deg);
   }
 
   100% {
     opacity: 0;
-    transform: translate(-250px, 170px) rotate(-35deg);
   }
 }
 
-/* Respect reduced motion */
+
+@media (max-width: 768px) {
+  .cosmic-background {
+    background-position: center center;
+  }
+
+  .meteor {
+    width: 100px;
+  }
+
+  .star-layer {
+    transform-origin: center;
+  }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
-  .shooting-star {
+  .star-layer,
+  .star-glow,
+  .meteor {
     animation: none;
-    display: none;
   }
 }
