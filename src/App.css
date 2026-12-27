@@ -9,6 +9,15 @@
 }
 
 
+::-webkit-scrollbar{
+  width: 7px;
+}
+::-webkit-scrollbar-thumb{
+  background-color: var(--color-green-600);
+  border-radius: 2px;
+}
+
+
 @keyframes loader-progress {
   0% {
     transform: translateX(-100%);
